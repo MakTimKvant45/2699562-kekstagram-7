@@ -1,5 +1,7 @@
 import { isEscapeKey } from './utils.js';
 
+const COMMENTS_PER_PORTION = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
@@ -9,6 +11,9 @@ const socialCaption = bigPicture.querySelector('.social__caption');
 const socialCommentCount = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const cancelButton = bigPicture.querySelector('.big-picture__cancel');
+
+let currentComments = [];
+let shownCommentsCount = 0;
 
 const createCommentElement = ({ avatar, name, message }) => {
   const comment = document.createElement('li');
@@ -30,14 +35,26 @@ const createCommentElement = ({ avatar, name, message }) => {
   return comment;
 };
 
-const renderComments = (comments) => {
-  socialComments.innerHTML = '';
+const renderCommentsPortion = () => {
+  const portion = currentComments.slice(
+    shownCommentsCount,
+    shownCommentsCount + COMMENTS_PER_PORTION
+  );
 
   const fragment = document.createDocumentFragment();
-  comments.forEach((comment) => {
+  portion.forEach((comment) => {
     fragment.appendChild(createCommentElement(comment));
   });
   socialComments.appendChild(fragment);
+
+  shownCommentsCount += portion.length;
+
+  socialCommentCount.textContent = `${shownCommentsCount} из `;
+  socialCommentCount.append(commentsCount, ' комментариев');
+
+  if (shownCommentsCount >= currentComments.length) {
+    commentsLoader.classList.add('hidden');
+  }
 };
 
 const onDocumentKeydown = (evt) => {
@@ -58,10 +75,15 @@ const showBigPicture = (photo) => {
   likesCount.textContent = photo.likes;
   commentsCount.textContent = photo.comments.length;
   socialCaption.textContent = photo.description;
-  renderComments(photo.comments);
 
-  socialCommentCount.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
+  socialComments.innerHTML = '';
+  currentComments = photo.comments;
+  shownCommentsCount = 0;
+
+  socialCommentCount.classList.remove('hidden');
+  commentsLoader.classList.remove('hidden');
+
+  renderCommentsPortion();
 
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -70,5 +92,6 @@ const showBigPicture = (photo) => {
 };
 
 cancelButton.addEventListener('click', closeBigPicture);
+commentsLoader.addEventListener('click', renderCommentsPortion);
 
 export { showBigPicture };
