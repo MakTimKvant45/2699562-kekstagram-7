@@ -1,0 +1,80 @@
+import { isEscapeKey } from './utils.js';
+
+const MAX_HASHTAG_COUNT = 5;
+const MAX_COMMENT_LENGTH = 140;
+
+const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
+
+const uploadForm = document.querySelector('.img-upload__form');
+const fileInput = uploadForm.querySelector('.img-upload__input');
+const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
+const cancelButton = uploadForm.querySelector('.img-upload__cancel');
+const hashtagField = uploadForm.querySelector('.text__hashtags');
+const commentField = uploadForm.querySelector('.text__description');
+
+const pristine = new Pristine(uploadForm, {
+  classTo: 'img-upload__field-wrapper',
+  errorTextParent: 'img-upload__field-wrapper',
+  errorTextClass: 'img-upload__error',
+});
+
+const getHashtags = (value) => value.trim().toLowerCase().split(/\s+/).filter((tag) => tag !== '');
+
+const validateHashtagFormat = (value) => getHashtags(value).every((tag) => HASHTAG_PATTERN.test(tag));
+
+const validateHashtagCount = (value) => getHashtags(value).length <= MAX_HASHTAG_COUNT;
+
+const validateHashtagUnique = (value) => {
+  const tags = getHashtags(value);
+  return new Set(tags).size === tags.length;
+};
+
+const validateCommentLength = (value) => value.length <= MAX_COMMENT_LENGTH;
+
+pristine.addValidator(hashtagField, validateHashtagFormat,
+  'Хэш-тег начинается с #, содержит только буквы и цифры, не длиннее 20 символов');
+pristine.addValidator(hashtagField, validateHashtagCount,
+  'Нельзя указать больше пяти хэш-тегов');
+pristine.addValidator(hashtagField, validateHashtagUnique,
+  'Хэш-теги не должны повторяться');
+pristine.addValidator(commentField, validateCommentLength,
+  'Комментарий не длиннее 140 символов');
+
+const onDocumentKeydown = (evt) => {
+  if (isEscapeKey(evt)) {
+    closeUploadForm();
+  }
+};
+
+function closeUploadForm() {
+  uploadOverlay.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  document.removeEventListener('keydown', onDocumentKeydown);
+
+  uploadForm.reset();
+  pristine.reset();
+}
+
+const onTextFieldKeydown = (evt) => {
+  if (isEscapeKey(evt)) {
+    evt.stopPropagation();
+  }
+};
+
+const onFileInputChange = () => {
+  uploadOverlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', onDocumentKeydown);
+};
+
+const onFormSubmit = (evt) => {
+  if (!pristine.validate()) {
+    evt.preventDefault();
+  }
+};
+
+fileInput.addEventListener('change', onFileInputChange);
+cancelButton.addEventListener('click', closeUploadForm);
+hashtagField.addEventListener('keydown', onTextFieldKeydown);
+commentField.addEventListener('keydown', onTextFieldKeydown);
+uploadForm.addEventListener('submit', onFormSubmit);
