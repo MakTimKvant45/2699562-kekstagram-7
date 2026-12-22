@@ -29,4 +29,8 @@ const renderPictures = (photos) => {
   picturesList.appendChild(fragment);
 };
 
-export { renderPictures };
+const clearPictures = () => {
+  picturesList.querySelectorAll('.picture').forEach((picture) => picture.remove());
+};
+
+export { renderPictures, clearPictures };
