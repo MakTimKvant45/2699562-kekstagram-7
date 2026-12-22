@@ -16,6 +16,10 @@ const cancelButton = uploadForm.querySelector('.img-upload__cancel');
 const hashtagField = uploadForm.querySelector('.text__hashtags');
 const commentField = uploadForm.querySelector('.text__description');
 const submitButton = uploadForm.querySelector('.img-upload__submit');
+const previewImage = uploadForm.querySelector('.img-upload__preview img');
+const effectPreviews = uploadForm.querySelectorAll('.effects__preview');
+
+let currentFileUrl = null;
 
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -52,6 +56,10 @@ const onDocumentKeydown = (evt) => {
 };
 
 function closeUploadForm() {
+  if (currentFileUrl) {
+    URL.revokeObjectURL(currentFileUrl);
+    currentFileUrl = null;
+  }
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
@@ -69,6 +77,16 @@ const onTextFieldKeydown = (evt) => {
 };
 
 const onFileInputChange = () => {
+  const file = fileInput.files[0];
+
+  if (file) {
+    currentFileUrl = URL.createObjectURL(file);
+    previewImage.src = currentFileUrl;
+    effectPreviews.forEach((preview) => {
+      preview.style.backgroundImage = `url(${currentFileUrl})`;
+    });
+  }
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
