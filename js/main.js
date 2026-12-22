@@ -1,9 +1,8 @@
-import { createPhoto } from './data.js';
+import { loadPhotos } from './api.js';
 import { renderPictures } from './render.js';
+import { showDataError } from './messages.js';
 import './form.js';
 
-const photos = [];
-for (let i = 0; i < 25; i++) {
-  photos.push(createPhoto());
-}
-renderPictures(photos);
+loadPhotos()
+  .then(renderPictures)
+  .catch(showDataError);
