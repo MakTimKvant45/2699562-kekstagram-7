@@ -1,5 +1,11 @@
 import { isEscapeKey } from './utils.js';
 
+const SUCCESS_TEMPLATE = '#success';
+const SUCCESS_BUTTON = '.success__button';
+const ERROR_TEMPLATE = '#error';
+const ERROR_BUTTON = '.error__button';
+const DATA_ERROR_MESSAGE = 'Не удалось загрузить фотографии. Проверьте соединение и обновите страницу.';
+
 let activeMessage = null;
 
 const onDocumentKeydown = (evt) => {
@@ -27,13 +33,13 @@ const showMessage = (templateSelector, buttonSelector) => {
   document.addEventListener('click', onDocumentClick);
 };
 
-const showSuccessMessage = () => showMessage('#success', '.success__button');
-const showErrorMessage = () => showMessage('#error', '.error__button');
+const showSuccessMessage = () => showMessage(SUCCESS_TEMPLATE, SUCCESS_BUTTON);
+const showErrorMessage = () => showMessage(ERROR_TEMPLATE, ERROR_BUTTON);
 
 const showDataError = () => {
   const errorBlock = document.createElement('div');
   errorBlock.classList.add('data-error');
-  errorBlock.textContent = 'Не удалось загрузить фотографии. Проверьте соединение и обновите страницу.';
+  errorBlock.textContent = DATA_ERROR_MESSAGE;
   document.body.append(errorBlock);
 };
 

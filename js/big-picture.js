@@ -1,6 +1,8 @@
 import { isEscapeKey } from './utils.js';
 
 const COMMENTS_PER_PORTION = 5;
+const AVATAR_WIDTH = 35;
+const AVATAR_HEIGHT = 35;
 
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
@@ -23,8 +25,8 @@ const createCommentElement = ({ avatar, name, message }) => {
   picture.classList.add('social__picture');
   picture.src = avatar;
   picture.alt = name;
-  picture.width = 35;
-  picture.height = 35;
+  picture.width = AVATAR_WIDTH;
+  picture.height = AVATAR_HEIGHT;
 
   const text = document.createElement('p');
   text.classList.add('social__text');

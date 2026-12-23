@@ -6,6 +6,8 @@ import { showSuccessMessage, showErrorMessage } from './messages.js';
 
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
+const FIELD_WRAPPER_CLASS = 'img-upload__field-wrapper';
+const ERROR_TEXT_CLASS = 'img-upload__error';
 
 const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
 
@@ -22,9 +24,9 @@ const effectPreviews = uploadForm.querySelectorAll('.effects__preview');
 let currentFileUrl = null;
 
 const pristine = new Pristine(uploadForm, {
-  classTo: 'img-upload__field-wrapper',
-  errorTextParent: 'img-upload__field-wrapper',
-  errorTextClass: 'img-upload__error',
+  classTo: FIELD_WRAPPER_CLASS,
+  errorTextParent: FIELD_WRAPPER_CLASS,
+  errorTextClass: ERROR_TEXT_CLASS,
 });
 
 const getHashtags = (value) => value.trim().toLowerCase().split(/\s+/).filter((tag) => tag !== '');
