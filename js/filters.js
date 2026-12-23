@@ -54,8 +54,8 @@ const onFiltersFormClick = (evt) => {
     return;
   }
 
-  filterButtons.forEach((btn) => {
-    btn.classList.toggle('img-filters__button--active', btn === button);
+  filterButtons.forEach((filterButton) => {
+    filterButton.classList.toggle('img-filters__button--active', filterButton === button);
   });
 
   debouncedUpdatePictures(button.id);
