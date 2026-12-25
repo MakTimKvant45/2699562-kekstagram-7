@@ -3,6 +3,10 @@ import { renderPictures, clearPictures } from './render.js';
 
 const RANDOM_PHOTOS_COUNT = 10;
 const RERENDER_DELAY = 500;
+const FilterId = {
+  RANDOM: 'filter-random',
+  DISCUSSED: 'filter-discussed',
+};
 
 const filtersSection = document.querySelector('.img-filters');
 const filtersForm = document.querySelector('.img-filters__form');
@@ -28,9 +32,9 @@ const getRandomPhotos = (photos) => {
 
 const getFilteredPhotos = (filterId) => {
   switch (filterId) {
-    case 'filter-random':
+    case FilterId.RANDOM:
       return getRandomPhotos(originalPhotos);
-    case 'filter-discussed':
+    case FilterId.DISCUSSED:
       return getDiscussedPhotos(originalPhotos);
     default:
       return originalPhotos;
@@ -50,8 +54,8 @@ const onFiltersFormClick = (evt) => {
     return;
   }
 
-  filterButtons.forEach((btn) => {
-    btn.classList.toggle('img-filters__button--active', btn === button);
+  filterButtons.forEach((filterButton) => {
+    filterButton.classList.toggle('img-filters__button--active', filterButton === button);
   });
 
   debouncedUpdatePictures(button.id);

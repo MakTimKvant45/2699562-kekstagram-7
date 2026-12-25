@@ -6,8 +6,9 @@ const pictureTemplate = document.querySelector('#picture').content.querySelector
 const createPicture = (photo) => {
   const picture = pictureTemplate.cloneNode(true);
 
-  picture.querySelector('.picture__img').src = photo.url;
-  picture.querySelector('.picture__img').alt = photo.description;
+  const image = picture.querySelector('.picture__img');
+  image.src = photo.url;
+  image.alt = photo.description;
   picture.querySelector('.picture__likes').textContent = photo.likes;
   picture.querySelector('.picture__comments').textContent = photo.comments.length;
 
