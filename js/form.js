@@ -72,7 +72,13 @@ function closeUploadForm() {
   resetEffects();
 }
 
-const onTextFieldKeydown = (evt) => {
+const onHashtagFieldKeydown = (evt) => {
+  if (isEscapeKey(evt)) {
+    evt.stopPropagation();
+  }
+};
+
+const onCommentFieldKeydown = (evt) => {
   if (isEscapeKey(evt)) {
     evt.stopPropagation();
   }
@@ -118,6 +124,6 @@ const onFormSubmit = (evt) => {
 
 fileInput.addEventListener('change', onFileInputChange);
 cancelButton.addEventListener('click', closeUploadForm);
-hashtagField.addEventListener('keydown', onTextFieldKeydown);
-commentField.addEventListener('keydown', onTextFieldKeydown);
+hashtagField.addEventListener('keydown', onHashtagFieldKeydown);
+commentField.addEventListener('keydown', onCommentFieldKeydown);
 uploadForm.addEventListener('submit', onFormSubmit);
