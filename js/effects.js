@@ -23,11 +23,13 @@ const EFFECT_SETTINGS = {
 
 const DEFAULT_EFFECT = 'none';
 
-const effectsList = document.querySelector('.effects__list');
-const sliderContainer = document.querySelector('.img-upload__effect-level');
-const sliderElement = document.querySelector('.effect-level__slider');
-const effectValueInput = document.querySelector('.effect-level__value');
-const previewImage = document.querySelector('.img-upload__preview img');
+const uploadForm = document.querySelector('.img-upload__form');
+
+const effectsList = uploadForm.querySelector('.effects__list');
+const sliderContainer = uploadForm.querySelector('.img-upload__effect-level');
+const sliderElement = uploadForm.querySelector('.effect-level__slider');
+const effectValueInput = uploadForm.querySelector('.effect-level__value');
+const previewImage = uploadForm.querySelector('.img-upload__preview img');
 
 let currentEffect = DEFAULT_EFFECT;
 
