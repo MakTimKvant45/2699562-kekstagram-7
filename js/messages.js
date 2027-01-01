@@ -28,7 +28,8 @@ const showMessage = (templateSelector, buttonSelector) => {
   document.body.append(message);
   activeMessage = message;
 
-  message.querySelector(buttonSelector).addEventListener('click', closeMessage);
+  const onCloseMessage = () => closeMessage();
+  message.querySelector(buttonSelector).addEventListener('click', onCloseMessage);
   document.addEventListener('keydown', onDocumentKeydown, true);
   document.addEventListener('click', onDocumentClick);
 };
@@ -43,7 +44,7 @@ const showDataError = () => {
   document.body.append(errorBlock);
 };
 
-function closeMessage(){
+function closeMessage() {
   if (!activeMessage) {
     return;
   }

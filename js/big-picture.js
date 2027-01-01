@@ -5,7 +5,7 @@ const AVATAR_WIDTH = 35;
 const AVATAR_HEIGHT = 35;
 
 const bigPicture = document.querySelector('.big-picture');
-const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
+const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
 const commentsCount = bigPicture.querySelector('.comments-count');
 const socialComments = bigPicture.querySelector('.social__comments');
@@ -72,8 +72,8 @@ function closeBigPicture() {
 }
 
 const showBigPicture = (photo) => {
-  bigPictureImg.src = photo.url;
-  bigPictureImg.alt = photo.description;
+  bigPictureImage.src = photo.url;
+  bigPictureImage.alt = photo.description;
   likesCount.textContent = photo.likes;
   commentsCount.textContent = photo.comments.length;
   socialCaption.textContent = photo.description;
@@ -93,7 +93,9 @@ const showBigPicture = (photo) => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-cancelButton.addEventListener('click', closeBigPicture);
-commentsLoader.addEventListener('click', renderCommentsPortion);
+const onCancelButtonClick = () => closeBigPicture();
+const onCommentsLoaderClick = () => renderCommentsPortion();
+cancelButton.addEventListener('click', onCancelButtonClick);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
 
 export { showBigPicture };
