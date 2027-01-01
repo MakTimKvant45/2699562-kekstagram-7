@@ -17,4 +17,4 @@ const debounce = (callback, timeoutDelay) => {
 };
 
 
-export {getRandomInteger, isEscapeKey, debounce};
+export { getRandomInteger, isEscapeKey, debounce };
